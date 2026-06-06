@@ -1,0 +1,9 @@
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+/.env.local
+/config/jwt/*.pem
+/var/
+/vendor/
