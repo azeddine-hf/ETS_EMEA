@@ -188,12 +188,4 @@ class TestSessionController extends AbstractApiController
         ]);
     }
 
-    private function denyUnlessAdmin(): ?JsonResponse
-    {
-        if ($this->isGranted('ROLE_ADMIN')) {
-            return null;
-        }
-
-        return $this->error('Admin access required.', 403);
-    }
 }

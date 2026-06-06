@@ -30,6 +30,15 @@ abstract class AbstractApiController extends AbstractController
         ], $status);
     }
 
+    protected function denyUnlessAdmin(): ?JsonResponse
+    {
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return null;
+        }
+
+        return $this->error('Admin access required.', 403);
+    }
+
     protected function validateObject(object $object, ValidatorInterface $validator): array
     {
         $violations = $validator->validate($object);

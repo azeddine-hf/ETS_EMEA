@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { ApiError, api } from "@/lib/api";
@@ -16,6 +17,7 @@ export default function AccountPage(): JSX.Element {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const isAdmin = user?.roles.includes("ROLE_ADMIN") ?? false;
 
   useEffect(() => {
     if (!getToken()) {
@@ -148,6 +150,13 @@ export default function AccountPage(): JSX.Element {
               <dt className="col-sm-4 text-secondary">Last update</dt>
               <dd className="col-sm-8 mb-0">{user ? formatIsoDate(user.updatedAt) : "Unavailable"}</dd>
             </dl>
+            {isAdmin ? (
+              <div className="mt-4">
+                <Link className="btn btn-outline-primary" href="/users">
+                  Manage users
+                </Link>
+              </div>
+            ) : null}
           </div>
         </aside>
       </div>

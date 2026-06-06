@@ -102,8 +102,21 @@ export const api = {
       auth: true,
     });
   },
+  getUsers() {
+    return apiRequest<{ data: User[] }>("/users", {
+      method: "GET",
+      auth: true,
+    });
+  },
   updateMe(payload: { name: string; email: string }) {
     return apiRequest<{ message: string; user: User }>("/me", {
+      method: "PUT",
+      auth: true,
+      body: payload,
+    });
+  },
+  updateUser(id: string, payload: { name: string; email: string }) {
+    return apiRequest<{ message: string; user: User }>(`/users/${id}`, {
       method: "PUT",
       auth: true,
       body: payload,

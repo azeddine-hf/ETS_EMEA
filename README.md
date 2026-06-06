@@ -70,6 +70,7 @@ README.md
 
 - `GET /api/me`
 - `PUT /api/me`
+- admin user listing and admin user update
 
 ### Sessions
 
@@ -89,10 +90,13 @@ README.md
 
 - any authenticated user can browse sessions and manage personal reservations
 - only a user with `ROLE_ADMIN` can create, update, or delete sessions
+- only a user with `ROLE_ADMIN` can access user management and update other users' name and email
 
 Registration creates a standard user account with `ROLE_USER`.
 
 If you want to test session management in the frontend, add `ROLE_ADMIN` manually to one MongoDB user document.
+
+The same administrator account is also used for the user management page.
 
 Example user document fragment:
 
@@ -251,6 +255,11 @@ http://127.0.0.1:3000
 - `GET /api/me`
 - `PUT /api/me`
 
+### Admin user management
+
+- `GET /api/users`
+- `PUT /api/users/{id}`
+
 ### Sessions
 
 - `GET /api/sessions?page=1&limit=10`
@@ -293,6 +302,14 @@ To test admin session management from the frontend:
 3. open `/sessions`
 4. use the session management form to create, edit, and delete sessions
 
+To test admin user management from the frontend:
+
+1. update one user in MongoDB to include `ROLE_ADMIN`
+2. log in with that account
+3. open `/account`
+4. click `Manage users`
+5. update user name and email from the `/users` page
+
 ## Running tests
 
 ### Backend
@@ -326,6 +343,8 @@ npm run build
 - protected route access
 - account retrieval
 - account update
+- admin user listing
+- admin user update
 - paginated session listing
 - session creation
 - invalid session rejection
@@ -343,6 +362,7 @@ npm run build
 - register form render
 - sessions page render
 - admin session controls render
+- users page render
 - pagination render
 - reservations page render
 
@@ -383,14 +403,10 @@ For a local run:
 5. install frontend dependencies with npm
 6. start the Next.js frontend on port `3000`
 7. open the frontend and register a user
-8. optionally assign `ROLE_ADMIN` in MongoDB to test session management
+8. optionally assign `ROLE_ADMIN` in MongoDB to test session management and user management
 
 ## GitHub repository link
 
-Before final submission, push this repository to GitHub and replace the placeholder below with the real repository URL:
-
 ```txt
-https://github.com/<owner>/<repository>
+https://github.com/azeddine-hf/ETS_EMEA.git
 ```
-
-This repository URL cannot be generated automatically from the local workspace.
